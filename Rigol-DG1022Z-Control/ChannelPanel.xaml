@@ -1,0 +1,94 @@
+<UserControl x:Class="Rigol_DG1022Z_Control.ChannelPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="UserControl_Loaded">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" x:Key="FieldLabel">
+            <Setter Property="Foreground" Value="#DDDDDD"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,4,6,4"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="#111111"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="BorderBrush" Value="#666666"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,4"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Border BorderBrush="#555555" BorderThickness="1" CornerRadius="4" Padding="10" Margin="4" Background="#1E1E1E">
+        <DockPanel>
+            <Border DockPanel.Dock="Top" x:Name="HeaderBorder" CornerRadius="3" Padding="8,3" Margin="0,0,0,8" Background="#E8C400">
+                <TextBlock x:Name="HeaderText" Text="CH1" FontWeight="Bold" FontSize="16" Foreground="Black"/>
+            </Border>
+
+            <!-- Pinned to the bottom so it never moves when fields appear or disappear -->
+            <Button DockPanel.Dock="Bottom" x:Name="OutputButton" Content="OUTPUT OFF" Height="40" Margin="0,10,0,0"
+                    FontWeight="Bold" FontSize="14" Click="OutputButton_Click"
+                    Background="#444444" Foreground="White"/>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Waveform" Style="{StaticResource FieldLabel}"/>
+                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="ShapeBox" SelectionChanged="ShapeBox_SelectionChanged"/>
+
+                <TextBlock Grid.Row="1" x:Name="FreqLabel" Text="Frequency" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="FreqBox"
+                         KeyDown="Field_KeyDown" LostKeyboardFocus="Field_LostFocus"
+                         ToolTip="e.g. 1k, 2.5M, 440 Hz"/>
+
+                <TextBlock Grid.Row="2" x:Name="AmpLabel" Text="Amplitude" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="AmpBox"
+                         KeyDown="Field_KeyDown" LostKeyboardFocus="Field_LostFocus"
+                         ToolTip="Volts peak-to-peak, e.g. 5, 500m"/>
+
+                <TextBlock Grid.Row="3" x:Name="OffsLabel" Text="Offset" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="OffsBox"
+                         KeyDown="Field_KeyDown" LostKeyboardFocus="Field_LostFocus"
+                         ToolTip="Volts DC, e.g. 0, -1.5, 250m"/>
+
+                <TextBlock Grid.Row="4" x:Name="PhaseLabel" Text="Phase" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="PhaseBox"
+                         KeyDown="Field_KeyDown" LostKeyboardFocus="Field_LostFocus"
+                         ToolTip="Degrees, 0 to 360"/>
+
+                <TextBlock Grid.Row="5" x:Name="DutyLabel" Text="Duty cycle" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="5" Grid.Column="1" x:Name="DutyBox"
+                         KeyDown="Field_KeyDown" LostKeyboardFocus="Field_LostFocus"
+                         ToolTip="Percent"/>
+
+                <TextBlock Grid.Row="6" x:Name="SrateLabel" Text="Sample rate" Style="{StaticResource FieldLabel}"/>
+                <TextBox Grid.Row="6" Grid.Column="1" x:Name="SrateBox"
+                         KeyDown="Field_KeyDown" LostKeyboardFocus="Field_LostFocus"
+                         ToolTip="Arbitrary waveform points per second, e.g. 1M, 250k"/>
+
+                <TextBlock Grid.Row="7" Text="Load" Style="{StaticResource FieldLabel}"/>
+                <ComboBox Grid.Row="7" Grid.Column="1" x:Name="LoadBox" SelectionChanged="LoadBox_SelectionChanged"
+                          ToolTip="Tell the generator what it is driving so displayed voltages are correct"/>
+            </Grid>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</UserControl>
